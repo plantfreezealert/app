@@ -74,6 +74,17 @@
   footer { margin-top: 26px; text-align: center; font-size: 13px; color: var(--soft); line-height: 1.6; }
   footer a { color: var(--soft); }
   input[type=file] { display: none; }
+  .row.two { margin-top: 16px; }
+  .row.two .btn { flex: 1; font-size: 15px; padding: 14px 10px; gap: 7px; }
+  .row.two .btn svg { width: 19px; height: 19px; }
+  .guide { position: fixed; inset: 0; background: rgba(15,25,20,.45); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+  .guide[hidden] { display: none; }
+  .sheet { background: #fff; width: 100%; max-width: 520px; border-radius: 22px 22px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); }
+  .sheet h3 { margin: 0 0 12px; font-size: 19px; }
+  .sheet ol { margin: 0 0 18px; padding-left: 22px; font-size: 16px; line-height: 1.5; }
+  .sheet li { margin: 8px 0; }
+  .sheet .ico { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 7px; background: var(--frost); color: var(--green); vertical-align: middle; margin: 0 2px; }
+  .sheet .ico svg { width: 16px; height: 16px; }
 </style>
 </head>
 <body>
@@ -114,13 +125,25 @@
     <a class="btn" href="https://plant-freeze-alert.kit.com/alerts" target="_blank" rel="noopener">Sign up free</a>
   </div>
 
-  <button class="btn btn-light" id="shareBtn" style="margin-top:14px">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-    Share this app with a friend
-  </button>
+  <div class="row two">
+    <button class="btn btn-light" id="shareBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      Share
+    </button>
+    <button class="btn btn-light" id="installBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+      Add to Home Screen
+    </button>
+  </div>
   <p class="hint" id="shareMsg" style="text-align:center; display:none"></p>
 
-  <p class="install" id="install"></p>
+  <div id="guide" class="guide" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <h3 id="guideTitle">Add Freeze Alert to your Home Screen</h3>
+      <ol id="guideSteps"></ol>
+      <button class="btn btn-main" id="guideClose">Got it</button>
+    </div>
+  </div>
 
   <footer>
     You can also email plant photos to <a href="mailto:photos@plantfreezealert.com">photos@plantfreezealert.com</a><br>
@@ -222,7 +245,7 @@ $('goBtn').addEventListener('click', async () => {
 });
 
 // Share button: the phone's share sheet, or copy the link
-const SHARE_URL = 'https://plantfreezealert.github.io/app/';
+const SHARE_URL = 'https://app.plantfreezealert.com/';
 const SHARE_TEXT = 'Free app: snap a photo of a plant and it tells you what it is and when to cover it before a freeze.';
 $('shareBtn').addEventListener('click', async () => {
   const msg = $('shareMsg');
@@ -239,15 +262,49 @@ $('shareBtn').addEventListener('click', async () => {
   msg.style.display = 'block';
 });
 
-// Add-to-home-screen hint
+// Add to Home Screen button
+const SHARE_ICON = '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span>';
+let installEvent = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; });
 (function () {
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  if (standalone) return;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  $('install').innerHTML = ios
-    ? 'Keep it handy: tap the Share button, then <b>Add to Home Screen</b>.'
-    : 'Keep it handy: open your browser menu, then <b>Add to Home screen</b>.';
+  if (standalone) { $('installBtn').style.display = 'none'; }
 })();
+function showGuide(steps) {
+  $('guideSteps').innerHTML = steps.map((t) => `<li>${t}</li>`).join('');
+  $('guide').hidden = false;
+}
+$('guideClose').addEventListener('click', () => { $('guide').hidden = true; });
+$('guide').addEventListener('click', (e) => { if (e.target.id === 'guide') $('guide').hidden = true; });
+$('installBtn').addEventListener('click', async () => {
+  if (installEvent) {
+    installEvent.prompt();
+    try { await installEvent.userChoice; } catch (e) {}
+    installEvent = null;
+    return;
+  }
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const inApp = /FBAN|FBAV|Instagram|Line\/|GSA\/|wv\)/i.test(ua);
+  if (ios && inApp) {
+    showGuide([
+      'This page opened inside another app. Tap the <b>⋯</b> or compass button and choose <b>Open in Safari</b>.',
+      'Then tap this <b>Add to Home Screen</b> button again.'
+    ]);
+  } else if (ios) {
+    showGuide([
+      `Tap the Share button ${SHARE_ICON} in Safari. If you don't see it, tap <b>⋯</b> first, then <b>Share</b>.`,
+      'Scroll down and tap <b>Add to Home Screen</b>.',
+      'Tap <b>Add</b>. The Freeze Alert icon appears on your Home Screen.'
+    ]);
+  } else {
+    showGuide([
+      'Open your browser menu (<b>⋮</b> at the top right in Chrome).',
+      'Tap <b>Add to Home screen</b> or <b>Install app</b>.',
+      'Tap <b>Add</b>. The Freeze Alert icon appears on your Home screen.'
+    ]);
+  }
+});
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
