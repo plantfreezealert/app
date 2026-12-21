@@ -114,6 +114,12 @@
     <a class="btn" href="https://plant-freeze-alert.kit.com/alerts" target="_blank" rel="noopener">Sign up free</a>
   </div>
 
+  <button class="btn btn-light" id="shareBtn" style="margin-top:14px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    Share this app with a friend
+  </button>
+  <p class="hint" id="shareMsg" style="text-align:center; display:none"></p>
+
   <p class="install" id="install"></p>
 
   <footer>
@@ -213,6 +219,24 @@ $('goBtn').addEventListener('click', async () => {
   } finally {
     $('goBtn').disabled = false;
   }
+});
+
+// Share button: the phone's share sheet, or copy the link
+const SHARE_URL = 'https://plantfreezealert.github.io/app/';
+const SHARE_TEXT = 'Free app: snap a photo of a plant and it tells you what it is and when to cover it before a freeze.';
+$('shareBtn').addEventListener('click', async () => {
+  const msg = $('shareMsg');
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Plant Freeze Alert', text: SHARE_TEXT, url: SHARE_URL }); } catch (e) {}
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(SHARE_TEXT + ' ' + SHARE_URL);
+    msg.textContent = 'Link copied. Paste it into a text or email.';
+  } catch (e) {
+    msg.textContent = 'Share this link: ' + SHARE_URL;
+  }
+  msg.style.display = 'block';
 });
 
 // Add-to-home-screen hint
