@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plant Freeze Alert</title>
+<meta name="description" content="Snap a photo of a plant and find out if it needs covering before a freeze.">
+<meta name="theme-color" content="#1f3b2d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Freeze Alert">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+    --ink: #1c2a22; --soft: #5b6b62; --green: #1f3b2d; --green2: #2f5a44;
+    --frost: #e8f1f7; --frost-line: #c9dcea; --paper: #fbfaf6; --card: #ffffff;
+    --warn: #8a4b14; --warn-bg: #fbf1e4; --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  body { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 22px 18px 40px; }
+  header { display: flex; align-items: center; gap: 12px; margin: 4px 0 18px; }
+  header img { width: 44px; height: 44px; border-radius: 11px; }
+  header h1 { font-size: 21px; margin: 0; letter-spacing: -0.2px; }
+  header p { margin: 2px 0 0; color: var(--soft); font-size: 14px; }
+  .lead { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px; margin: 6px 0 8px; }
+  .sub { color: var(--soft); font-size: 16px; line-height: 1.45; margin: 0 0 20px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+    border: 0; border-radius: 14px; padding: 17px 18px; font-size: 18px; font-weight: 650;
+    cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .btn-main { background: var(--green); color: #fff; }
+  .btn-main:active { background: var(--green2); }
+  .btn-main[disabled] { opacity: .55; }
+  .btn-light { background: var(--frost); color: var(--green); border: 1px solid var(--frost-line); }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .row { display: flex; gap: 10px; margin-top: 10px; }
+  .row .btn { font-size: 16px; padding: 14px; }
+  #thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 0; }
+  #thumbs:empty { display: none; }
+  .thumb { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #e9ece9; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb button { position: absolute; top: 5px; right: 5px; width: 28px; height: 28px; border-radius: 50%;
+    border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 17px; line-height: 28px; padding: 0; }
+  .hint { font-size: 14px; color: var(--soft); margin: 10px 2px 0; }
+  #status { margin: 18px 0 0; }
+  .working { display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--frost);
+    border-radius: var(--radius); color: var(--green); font-weight: 600; }
+  .spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--frost-line);
+    border-top-color: var(--green); animation: s 0.9s linear infinite; flex: none; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  .card { background: var(--card); border: 1px solid #e6e8e3; border-radius: var(--radius);
+    padding: 18px; margin-top: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  .card h2 { font-size: 21px; margin: 0; letter-spacing: -0.2px; }
+  .card .bot { color: var(--soft); font-style: italic; margin: 3px 0 0; font-size: 15px; }
+  .care { margin: 14px 0 0; padding: 14px; background: var(--frost); border-radius: 12px; }
+  .care .label { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--green2); margin-bottom: 6px; }
+  .care p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
+  .care p:first-of-type { margin-top: 0; font-weight: 650; }
+  .note { margin: 12px 0 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
+  .card.unsure { border-color: #ecd9bf; background: var(--warn-bg); }
+  .card.unsure .note { color: var(--warn); }
+  .err { padding: 16px; border-radius: var(--radius); background: var(--warn-bg); color: var(--warn); line-height: 1.45; }
+  .signup { margin-top: 28px; padding: 20px; border-radius: var(--radius); background: var(--green); color: #fff; }
+  .signup h3 { margin: 0 0 6px; font-size: 19px; }
+  .signup p { margin: 0 0 14px; color: #d5e3da; font-size: 15px; line-height: 1.45; }
+  .signup .btn { background: #fff; color: var(--green); }
+  .install { margin-top: 18px; font-size: 14px; color: var(--soft); line-height: 1.5; text-align: center; }
+  footer { margin-top: 26px; text-align: center; font-size: 13px; color: var(--soft); line-height: 1.6; }
+  footer a { color: var(--soft); }
+  input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon-192.png" alt="">
+    <div>
+      <h1>Plant Freeze Alert</h1>
+      <p>Know what to cover before a freeze</p>
+    </div>
+  </header>
+
+  <div class="lead">Does this plant need covering?</div>
+  <p class="sub">Snap a photo. We'll tell you what it is and when to cover it.</p>
+
+  <input id="cam" type="file" accept="image/*" capture="environment">
+  <input id="lib" type="file" accept="image/*" multiple>
+
+  <label for="cam" class="btn btn-main" id="takeBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+    Take a photo
+  </label>
+  <div class="row">
+    <label for="lib" class="btn btn-light">Choose from photos</label>
+  </div>
+
+  <div id="thumbs"></div>
+  <p class="hint" id="hint">Tip: show the whole plant, then add a close-up of a leaf. Up to 3 photos.</p>
+
+  <button class="btn btn-main" id="goBtn" style="margin-top:14px; display:none">Check my plant</button>
+
+  <div id="status"></div>
+  <div id="results"></div>
+
+  <div class="signup">
+    <h3>Get a heads-up before the next freeze</h3>
+    <p>Free email alert when a freeze is headed for your ZIP code, with which plants to cover.</p>
+    <a class="btn" href="https://plant-freeze-alert.kit.com/alerts" target="_blank" rel="noopener">Sign up free</a>
+  </div>
+
+  <p class="install" id="install"></p>
+
+  <footer>
+    You can also email plant photos to <a href="mailto:photos@plantfreezealert.com">photos@plantfreezealert.com</a><br>
+    Made by John Garrett Design, a landscape designer in Austin, Texas
+  </footer>
+</div>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbyc-n1P_MIZF2MVaqLvI2t4cEbU7E-hDO4DDmlb9o2kn5WJyct9F7MSdnupY2xgvhnS/exec';
+const MAX = 3;
+let photos = []; // {dataUrl, b64}
+
+const $ = (id) => document.getElementById(id);
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function shrink(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const side = 1280;
+      const k = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k);
+      c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      const dataUrl = c.toDataURL('image/jpeg', 0.82);
+      resolve({ dataUrl, b64: dataUrl.split(',')[1] });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+    img.src = url;
+  });
+}
+
+async function addFiles(list) {
+  const files = Array.from(list || []).filter((f) => /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name));
+  for (const f of files) {
+    if (photos.length >= MAX) break;
+    try { photos.push(await shrink(f)); } catch (e) { showError("We couldn't open that photo. Please try another."); }
+  }
+  render();
+}
+
+function render() {
+  $('thumbs').innerHTML = photos.map((p, i) =>
+    `<div class="thumb"><img src="${p.dataUrl}" alt="Plant photo ${i + 1}"><button aria-label="Remove photo" data-i="${i}">×</button></div>`).join('');
+  $('goBtn').style.display = photos.length ? 'flex' : 'none';
+  $('takeBtn').lastChild.textContent = photos.length ? (photos.length < MAX ? ' Add another photo' : ' 3 photos added') : ' Take a photo';
+  $('hint').style.display = photos.length >= MAX ? 'none' : 'block';
+}
+
+$('thumbs').addEventListener('click', (e) => {
+  const i = e.target.getAttribute('data-i');
+  if (i !== null) { photos.splice(Number(i), 1); render(); }
+});
+$('cam').addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; $('results').innerHTML = ''; $('status').innerHTML = ''; });
+$('lib').addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; $('results').innerHTML = ''; $('status').innerHTML = ''; });
+
+function showError(msg) {
+  $('status').innerHTML = `<div class="err">${esc(msg)}</div>`;
+}
+
+$('goBtn').addEventListener('click', async () => {
+  if (!photos.length) return;
+  $('goBtn').disabled = true;
+  $('results').innerHTML = '';
+  $('status').innerHTML = '<div class="working"><div class="spin"></div>Looking at your plant… about 20 seconds</div>';
+  try {
+    const r = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ images: photos.map((p) => p.b64) })
+    });
+    const data = await r.json();
+    $('status').innerHTML = '';
+    if (!data.ok) { showError(data.message || 'Something went wrong. Please try again.'); return; }
+    if (!data.plants || !data.plants.length) {
+      showError("We couldn't spot a plant in that photo. Try one photo of the whole plant in daylight, plus a close-up of a leaf.");
+      return;
+    }
+    $('results').innerHTML = data.plants.map((p) => {
+      const unsure = p.sure === 'low';
+      const care = (p.care || []).length
+        ? `<div class="care"><div class="label">Freeze care</div>${p.care.map((c) => `<p>${esc(c)}</p>`).join('')}</div>` : '';
+      return `<div class="card${unsure ? ' unsure' : ''}">
+        <h2>${esc(p.title)}</h2>${p.subtitle ? `<p class="bot">${esc(p.subtitle)}</p>` : ''}
+        ${care}${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}</div>`;
+    }).join('');
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    showError("We couldn't reach the plant checker. Check your connection and try again.");
+  } finally {
+    $('goBtn').disabled = false;
+  }
+});
+
+// Add-to-home-screen hint
+(function () {
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  $('install').innerHTML = ios
+    ? 'Keep it handy: tap the Share button, then <b>Add to Home Screen</b>.'
+    : 'Keep it handy: open your browser menu, then <b>Add to Home screen</b>.';
+})();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
