@@ -170,12 +170,7 @@
     <h3>Get an email before the next freeze</h3>
     <p>Free. I'll tell you how cold it's getting and what to cover.</p>
     <div id="emailForm">
-      <input class="field" id="eEmail" type="email" placeholder="Your email" autocomplete="email">
-      <input class="field" id="eZip" inputmode="numeric" maxlength="5" placeholder="ZIP code" autocomplete="postal-code" style="margin-top:8px">
-      <label class="eb-check"><input type="checkbox" id="eNews"> <span>Check here if you'd like my winter, spring, summer and fall landscape tip newsletters. I only send 4 per year. No spam. No junk.</span></label>
-      <input class="hp" id="eWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" id="eBtn" style="margin-top:14px">Email me freeze alerts</button>
-      <div id="eOut"></div>
+      <a class="btn" id="kitLink" href="https://plant-freeze-alert.kit.com/alerts" style="text-decoration:none">Sign up for email alerts</a>
       <p class="eb-sig">John Garrett</p>
     </div>
     <div class="emailbox" id="phoneBox" hidden>
@@ -532,20 +527,6 @@ if (store('pfa_push')) { showPushOn(store('pfa_push')); }
   const phone = ios || /android/i.test(navigator.userAgent);
   if (phone && 'PushManager' in window && 'Notification' in window && (!ios || standalone)) $('phoneBox').hidden = false;
 })();
-// The ZIP typed in the forecast fills in the email form
-$('zip').addEventListener('input', () => { const z = $('zip').value.trim(); if ($('eZip') && /^\d{5}$/.test(z)) $('eZip').value = z; });
-
-$('eBtn').addEventListener('click', async () => {
-  const email = $('eEmail').value.trim(), zip = $('eZip').value.trim();
-  $('eBtn').disabled = true;
-  try {
-    const r = await api({ action: 'signup', email, zip, newsletter: $('eNews').checked, plants: myPlants.map((p) => p.title), website: $('eWeb').value });
-    if (r.ok) $('emailForm').innerHTML = `<div class="ok" style="margin-top:10px">${esc(r.message)}</div>`;
-    else $('eOut').innerHTML = `<div class="err" style="margin-top:10px">${esc(r.message)}</div>`;
-  } catch (e) { $('eOut').innerHTML = '<div class="err" style="margin-top:10px">Something went wrong. Please try again.</div>'; }
-  finally { if ($('eBtn')) $('eBtn').disabled = false; }
-});
-(function () { const z = store('pfa_zip'); if (z) $('eZip').value = z; })();
 
 // Share button: the phone's share sheet, or copy the link
 const SHARE_URL = 'https://app.plantfreezealert.com/';
