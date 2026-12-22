@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170"><defs>
+<filter id="warm"><feColorMatrix type="matrix" values="0.85 0.25 0.05 0 0.06  0.15 0.75 0.05 0 0.04  0.05 0.15 0.55 0 0.0  0 0 0 1 0"/></filter>
+<filter id="ol"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#3b2416"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="360.0" height="170.0" fill="#f6e3b4"/><g transform="translate(180.0 170.0)"><path d="M0 0L-900.0 -0.0L-897.1 -71.9z" fill="#f2a541"/><path d="M0 0L-888.5 -143.4L-874.2 -213.9z" fill="#e46a3a"/><path d="M0 0L-854.3 -283.1L-829.0 -350.5z" fill="#c94f2c"/><path d="M0 0L-798.3 -415.6L-762.5 -478.1z" fill="#e9c46a"/><path d="M0 0L-721.9 -537.5L-676.6 -593.4z" fill="#f2a541"/><path d="M0 0L-627.0 -645.6L-573.4 -693.7z" fill="#e46a3a"/><path d="M0 0L-516.2 -737.3L-455.6 -776.2z" fill="#c94f2c"/><path d="M0 0L-392.1 -810.1L-326.1 -838.8z" fill="#e9c46a"/><path d="M0 0L-258.0 -862.2L-188.3 -880.1z" fill="#f2a541"/><path d="M0 0L-117.4 -892.3L-45.7 -898.8z" fill="#e46a3a"/><path d="M0 0L26.3 -899.6L98.1 -894.6z" fill="#c94f2c"/><path d="M0 0L169.3 -883.9L239.4 -867.6z" fill="#e9c46a"/><path d="M0 0L307.9 -845.7L374.5 -818.4z" fill="#f2a541"/><path d="M0 0L438.7 -785.8L500.1 -748.2z" fill="#e46a3a"/><path d="M0 0L558.3 -705.9L613.0 -659.0z" fill="#c94f2c"/><path d="M0 0L663.7 -607.9L710.1 -552.9z" fill="#e9c46a"/><path d="M0 0L752.0 -494.4L789.1 -432.7z" fill="#f2a541"/><path d="M0 0L821.2 -368.3L848.0 -301.5z" fill="#e46a3a"/><path d="M0 0L869.4 -232.8L885.2 -162.5z" fill="#c94f2c"/><path d="M0 0L895.4 -91.3L899.8 -19.4z" fill="#e9c46a"/><path d="M0 0L898.5 52.5L891.4 124.2z" fill="#f2a541"/></g><circle cx="180.0" cy="170.0" r="59.49999999999999" fill="#f6e3b4"/>
+<g filter="url(#ol)"><g filter="url(#warm)">
+  <!-- sky wash -->
+  <rect width="360" height="170" fill="#f3f7ef"/>
+  <!-- rolling hills -->
+  <path d="M0 78c40-18 80-22 120-10s70 16 110 2 80-24 130-8v108H0z" fill="#b9d3a6"/>
+  <path d="M0 92c50-14 90-10 140 2s90 8 130-6 60-12 90-4v86H0z" fill="#9cc287"/>
+  <path d="M0 106c60-10 110-6 160 2s120 6 200-8v70H0z" fill="#86b472"/>
+  <!-- small tree on a far hill -->
+  <g><rect x="44" y="70" width="4" height="22" fill="#7a5a3a"/><circle cx="46" cy="64" r="12" fill="#5b9a5b"/><circle cx="38" cy="70" r="8" fill="#4f8a4f"/><circle cx="54" cy="70" r="8" fill="#4f8a4f"/></g>
+  <!-- back planting bed -->
+  <path d="M0 118c40-10 90-14 150-12s130 10 210 4v60H0z" fill="#6a9a5c"/>
+  <g fill="#4f8a4f"><ellipse cx="30" cy="112" rx="22" ry="14"/><ellipse cx="70" cy="108" rx="18" ry="12"/><ellipse cx="236" cy="112" rx="16" ry="10"/></g>
+  <!-- shrubs where the boulder was -->
+  <g fill="#4f8a4f"><ellipse cx="300" cy="104" rx="22" ry="13"/><ellipse cx="330" cy="100" rx="18" ry="12"/></g>
+  <g fill="#f5a3c7"><circle cx="292" cy="98" r="2.8"/><circle cx="306" cy="96" r="2.8"/><circle cx="326" cy="93" r="2.6"/></g>
+  <!-- flowers in the bed -->
+  <g>
+    <g fill="#e86a6a"><circle cx="22" cy="104" r="3"/><circle cx="36" cy="100" r="3"/><circle cx="44" cy="108" r="2.6"/></g>
+    <g fill="#b57edc"><circle cx="64" cy="100" r="2.8"/><circle cx="76" cy="103" r="2.6"/></g>
+    <g fill="#f6d65b"><circle cx="242" cy="104" r="2.8"/><circle cx="256" cy="102" r="2.8"/><circle cx="262" cy="110" r="2.4"/></g>
+    <!-- lavender spikes -->
+    <g stroke="#9b6fd1" stroke-width="2.4" stroke-linecap="round"><path d="M100 118v-14M106 118v-18M112 118v-12M206 116v-14M212 116v-18M218 116v-12"/></g>
+  </g>
+  <!-- lawn front and stone path -->
+  <path d="M0 140c60-6 140-8 220-6s100 4 140 2v34H0z" fill="#8cbf6e"/>
+  <g fill="#d8d1c3" stroke="#bdb4a3" stroke-width="1"><ellipse cx="150" cy="150" rx="14" ry="5"/><ellipse cx="180" cy="160" rx="15" ry="5"/><ellipse cx="212" cy="152" rx="13" ry="4.5"/><ellipse cx="120" cy="162" rx="13" ry="4.5"/></g>
+
+  <!-- colorful flower clusters on the sides -->
+  <g>
+    <g transform="translate(14 150)">
+      <g fill="#4f8a4f"><ellipse cx="0" cy="0" rx="20" ry="12"/></g>
+      <g fill="#e86a6a"><circle cx="-12" cy="-8" r="3.6"/><circle cx="-2" cy="-12" r="3.6"/><circle cx="10" cy="-8" r="3.4"/></g>
+      <g fill="#f6d65b"><circle cx="-6" cy="-3" r="3.2"/><circle cx="6" cy="-14" r="3"/></g>
+      <g fill="#b57edc"><circle cx="14" cy="-2" r="3.2"/><circle cx="-16" cy="-1" r="3"/></g>
+      <g fill="#f2a65a"><circle cx="2" cy="-4" r="2.6"/></g>
+    </g>
+    <g transform="translate(346 148)">
+      <g fill="#4f8a4f"><ellipse cx="0" cy="0" rx="20" ry="13"/></g>
+      <g fill="#f5a3c7"><circle cx="-12" cy="-8" r="3.6"/><circle cx="-1" cy="-13" r="3.6"/><circle cx="11" cy="-7" r="3.4"/></g>
+      <g fill="#5fb0c9"><circle cx="-5" cy="-3" r="3.2"/><circle cx="7" cy="-15" r="3"/></g>
+      <g fill="#f6d65b"><circle cx="13" cy="-1" r="3.2"/><circle cx="-15" cy="-1" r="3"/></g>
+      <g fill="#e86a6a"><circle cx="3" cy="-5" r="2.6"/></g>
+    </g>
+    <g stroke="#9b6fd1" stroke-width="2.4" stroke-linecap="round"><path d="M30 156v-16M35 156v-20M326 154v-16M331 154v-20"/></g>
+  </g>
+
+  <!-- worker 1: digging with a shovel -->
+  <g transform="translate(60 0)">
+    <path d="M-2 128l-5 22M8 128l6 22" stroke="#4b5d6e" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-14 152h10M11 152h10" stroke="#5a3a28" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-17 93h38c2 6 0 10-4 12l-3 25h-24l-3-25c-4-2-6-6-4-12z" fill="#e2803d"/><circle cx="-15" cy="98" r="6" fill="#c98d6b"/><circle cx="19" cy="98" r="6" fill="#c98d6b"/>
+    <circle cx="2" cy="82" r="11" fill="#c98d6b"/>
+    <path d="M-9 80c0-9 5-13 11-13s11 4 11 13c-3-5-7-7-11-7s-8 2-11 7z" fill="#3a2a1d"/>
+    <circle cx="6" cy="84" r="1.3" fill="#2b1d14"/><path d="M3 88q3 2 6 0" stroke="#5a3a28" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <!-- shovel -->
+    <path d="M18 96l14 46" stroke="#8a6a45" stroke-width="3" stroke-linecap="round"/>
+    <path d="M28 140l10-2 4 10-10 4z" fill="#9aa3a8"/>
+    <path d="M18 100l6-2M16 108l12-4" stroke="#c98d6b" stroke-width="8" stroke-linecap="round"/>
+    <!-- dirt pile -->
+    <path d="M30 154c6-8 16-8 22 0z" fill="#8a6440"/>
+  </g>
+
+  <!-- worker 2: pushing a wheelbarrow of plants -->
+  <g transform="translate(150 0)">
+    <path d="M-4 126l-8 22M6 126l2 22" stroke="#3f4f5f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-18 150h10M4 150h10" stroke="#5a3a28" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-17 89h38c2 6 0 10-4 12l-2 27h-26l-2-27c-4-2-6-6-4-12z" fill="#3f7fa8"/><circle cx="-15" cy="94" r="6" fill="#e8b48f"/><circle cx="19" cy="94" r="6" fill="#e8b48f"/>
+    <circle cx="2" cy="78" r="11" fill="#e8b48f"/>
+    <path d="M-9 76c0-9 5-13 11-13s11 4 11 13c-3-5-7-7-11-7s-8 2-11 7z" fill="#a0702f"/>
+    <circle cx="7" cy="80" r="1.3" fill="#2b1d14"/><path d="M4 84q3 2 6 0" stroke="#5a3a28" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <path d="M18 96l10 12" stroke="#e8b48f" stroke-width="8" stroke-linecap="round"/>
+    <!-- wheelbarrow -->
+    <path d="M26 108l40 0-8 18H34z" fill="#c2603f"/>
+    <path d="M26 108l-6-4" stroke="#7a5a3a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="58" cy="132" r="7" fill="#3a3a3a"/><circle cx="58" cy="132" r="2.5" fill="#9aa3a8"/>
+    <path d="M38 126l-4 12" stroke="#7a5a3a" stroke-width="2.5"/>
+    <!-- plants in the wheelbarrow -->
+    <g fill="#4f8a4f"><ellipse cx="38" cy="102" rx="8" ry="7"/><ellipse cx="52" cy="100" rx="9" ry="8"/></g>
+    <g fill="#e86a6a"><circle cx="36" cy="98" r="2.2"/><circle cx="54" cy="95" r="2.2"/></g>
+    <g fill="#f6d65b"><circle cx="48" cy="99" r="2"/></g>
+  </g>
+
+  <!-- worker 3: kneeling, planting a shrub -->
+  <g transform="translate(250 0)">
+    <path d="M-10 140l14 0" stroke="#4b5d3f" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-12 128l2 12" stroke="#4b5d3f" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-25 99h38c2 6 0 10-4 12l-2 19h-26l-2-19c-4-2-6-6-4-12z" fill="#9b6fd1"/><circle cx="-23" cy="104" r="6" fill="#a8704f"/><circle cx="11" cy="104" r="6" fill="#a8704f"/>
+    <circle cx="-6" cy="88" r="11" fill="#a8704f"/>
+    <path d="M-17 86c0-9 5-13 11-13s11 4 11 13c-3-5-7-7-11-7s-8 2-11 7z" fill="#1f1712"/>
+    <circle cx="-1" cy="90" r="1.3" fill="#2b1d14"/><path d="M-4 94q3 2 6 0" stroke="#5a3a28" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <path d="M10 106l10 16M6 112l14 14" stroke="#a8704f" stroke-width="8" stroke-linecap="round"/>
+    <!-- shrub going into the ground -->
+    <path d="M24 146c4-6 14-6 18 0z" fill="#8a6440"/>
+    <g fill="#5b9a5b"><ellipse cx="28" cy="128" rx="9" ry="8"/><ellipse cx="38" cy="126" rx="9" ry="9"/><ellipse cx="33" cy="118" rx="8" ry="7"/></g>
+    <g fill="#b57edc"><circle cx="30" cy="120" r="2"/><circle cx="40" cy="124" r="2"/></g>
+  </g>
+
+  <!-- butterflies -->
+  <g fill="#f2a65a"><path d="M120 40c-4-6-10-4-8 1 1 3 5 3 8-1zM120 40c4-6 10-4 8 1-1 3-5 3-8-1z"/></g>
+  <g fill="#5fb0c9"><path d="M230 30c-3-5-8-3-6 1 1 2 4 2 6-1zM230 30c3-5 8-3 6 1-1 2-4 2-6-1z"/></g>
+</g></g></svg>
