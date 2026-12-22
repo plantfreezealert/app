@@ -80,6 +80,9 @@
   .signup { margin-top: 20px; padding: 20px; border-radius: var(--radius); background: var(--green); color: #fff; }
   .signup h3 { margin: 0 0 6px; font-size: 19px; }
   .signup p { margin: 0 0 14px; color: #d5e3da; font-size: 15px; line-height: 1.45; }
+  .signup .zipnote { margin: 10px 2px 0; color: #fff; }
+  .zipnote[hidden] { display: none; }
+  .zipnote button { background: none; border: 0; padding: 8px; font: inherit; color: #fff; text-decoration: underline; cursor: pointer; }
   .signup .btn { background: #fff; color: var(--green); }
   .emailbox { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2); }
   .eb-or { font-weight: 700; font-size: 16px; }
@@ -177,6 +180,7 @@
     <div id="emailForm">
       <input class="field" id="eEmail" type="email" placeholder="Your email" autocomplete="email">
       <input class="field" id="eZip" inputmode="numeric" maxlength="5" placeholder="ZIP code" autocomplete="postal-code" style="margin-top:8px">
+      <p id="eZipNote" class="zipnote" hidden>Alerts for ZIP <b id="eZipShow"></b> <button type="button" id="eZipEdit">Change</button></p>
       <label class="eb-check"><input type="checkbox" id="eNews"> <span>Check here if you would like the winter, spring, summer and fall landscape tip newsletter. Only 4 per year, sent quarterly. No spam. No junk.</span></label>
       <input class="hp" id="eWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" id="eBtn" style="margin-top:14px">Email me freeze alerts</button>
@@ -220,31 +224,10 @@
     <ul class="plants" id="myPlants"></ul>
   </div>
 
-  <div class="section" id="askSec">
-    <h2 class="sec">Plant questions?</h2>
-    <p class="secsub">Ask about your plants or lawn. You'll get an answer right away.</p>
-    <textarea class="field" id="askQ" maxlength="1500" placeholder="Example: My lantana looks dead after the freeze. Should I cut it back now?"></textarea>
-    <div class="inline" style="margin-top:8px">
-      <input class="field" id="askZip" inputmode="numeric" maxlength="7" placeholder="ZIP code (optional)">
-      <button class="btn btn-main" id="askBtn">Ask</button>
-    </div>
-    <div id="askOut"></div>
-  </div>
-
   <div class="section" id="johnSec">
-    <div class="lead" id="leadBox"><img src="john.svg" alt="John saying: Let's dig into it." class="art"><h3>Want John's personal answer?</h3>
-      <p class="secsub" style="margin:0">John Garrett has designed landscapes for 25 years. He'll reply to your question himself.</p>
-      <input class="field" id="lName" placeholder="Your name" autocomplete="name">
-      <div class="rlabel">How would you like your reply?</div>
-      <div class="rby" id="rby"><button type="button" data-v="email">Email</button><button type="button" data-v="text">Text</button><button type="button" data-v="call">Call</button></div>
-      <input class="field" id="lContact" type="text" placeholder="Your email or phone number" aria-label="Your email or phone number">
-      <textarea class="field" id="lMsg" placeholder="Your question" style="min-height:70px"></textarea>
-      <input class="hp" id="lWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-main" id="leadBtn" style="margin-top:10px">Send my question</button>
-      <div id="leadOut"></div></div>
-    <div class="visit"><img src="crew.svg" alt="A landscape crew planting a beautiful garden" class="art" style="border-radius:10px;margin-bottom:10px"><h3>Want help with your landscape?</h3>
-      <p class="secsub" style="margin:0">I design landscapes anywhere in the country, and in the Austin area I can come look in person. Reach me directly.</p>
-      <div class="vbtns"><a class="vbtn" href="tel:+15129217154">Call</a><a class="vbtn" href="sms:+15129217154">Text</a><a class="vbtn" href="mailto:johngarrett_tx@icloud.com?subject=Landscape%20consultation">Email</a></div>
+    <div class="visit"><img src="john.svg" alt="John saying: Let's dig into it." class="art"><h3>Want help with your landscape?</h3>
+      <p class="secsub" style="margin:0">Ask me about one plant or your whole property. I design landscapes anywhere in the country, and in the Austin area I can come look in person.</p>
+      <div class="vbtns"><a class="vbtn" href="sms:+15129217154">Text</a><a class="vbtn" href="tel:+15129217154">Call</a><a class="vbtn" href="mailto:johngarrett_tx@icloud.com?subject=Landscape%20question">Email</a></div>
       <a class="btn btn-light" href="https://www.instagram.com/johngarrettdesign" target="_blank" rel="noopener" style="margin-top:10px;text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg> See my work on Instagram</a></div>
   </div>
 
@@ -446,58 +429,23 @@ function renderForecast(f) {
     <div class="nights">${days.map((d, i) => `<div class="night${d.low <= 28 ? ' hard' : d.low <= 32 ? ' frz' : ''}">${dayName(d.date, i)}<b>${d.low}°</b></div>`).join('')}</div>
     ${cover}${f.backup ? '<p class="fine">The National Weather Service is not answering, so this is a backup forecast. It can read a few degrees too warm. Please check again in a few minutes.</p>' : ''}</div>`;
 }
+// The ZIP from the forecast is used for the email alerts, so people type it once
+function syncAlertZip(z) {
+  if (!$('eZip') || !/^\d{5}$/.test(z || '')) return;
+  $('eZip').value = z; $('eZip').hidden = true; $('eZipShow').textContent = z; $('eZipNote').hidden = false;
+}
 async function loadForecast(zip) {
   $('fc').innerHTML = '<div class="working" style="margin-top:12px"><div class="spin"></div>Checking the forecast…</div>';
   try {
     const f = await api({ action: 'forecast', zip });
     if (!f.ok) { $('fc').innerHTML = `<div class="err" style="margin-top:12px">${esc(f.message)}</div>`; return; }
-    lastForecast = f; store('pfa_zip', zip); if (store('pfa_push') && store('pfa_push') !== zip) refreshPush(); $('askZip').value = $('askZip').value || zip;
+    lastForecast = f; store('pfa_zip', zip); if (store('pfa_push') && store('pfa_push') !== zip) refreshPush(); syncAlertZip(zip);
     renderForecast(f);
   } catch (e) { $('fc').innerHTML = '<div class="err" style="margin-top:12px">The forecast is not available right now.</div>'; }
 }
 $('zipBtn').addEventListener('click', () => { const z = $('zip').value.trim(); if (z) loadForecast(z); });
 $('zip').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('zipBtn').click(); });
-(function () { const z = store('pfa_zip'); if (z) { $('zip').value = z; $('askZip').value = z; loadForecast(z); } renderPlants(); })();
-
-// ---------- Ask a landscaper ----------
-let lastQuestion = '';
-let replyBy = '';
-$('askBtn').addEventListener('click', async () => {
-  const q = $('askQ').value.trim();
-  if (q.length < 3) { $('askOut').innerHTML = '<div class="err" style="margin-top:12px">Please type your question.</div>'; return; }
-  const zip = $('askZip').value.trim();
-  $('askBtn').disabled = true;
-  $('askOut').innerHTML = '<div class="working" style="margin-top:12px"><div class="spin"></div>Thinking about your question…</div>';
-  try {
-    const a = await api({ action: 'ask', question: q, zip });
-    if (!a.ok) { $('askOut').innerHTML = `<div class="err" style="margin-top:12px">${esc(a.message)}</div>`; return; }
-    lastQuestion = q;
-    $('askOut').innerHTML = `<div class="answer">${esc(a.answer)}</div>
-      <p class="fine">Instant answer from our plant assistant.</p>`;
-    if (!$('lMsg').value.trim()) $('lMsg').value = q;
-  } catch (e) {
-    $('askOut').innerHTML = '<div class="err" style="margin-top:12px">We couldn\'t reach the plant assistant. Please try again.</div>';
-  } finally { $('askBtn').disabled = false; }
-});
-$('leadBtn').onclick = sendLead;
-$('rby').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return;
-  replyBy = b.dataset.v; [...$('rby').children].forEach((x) => x.classList.toggle('on', x === b));
-  const c = $('lContact'); if (c.value.includes('@') !== (replyBy === 'email')) c.value = '';
-  if (replyBy === 'email') { c.type = 'email'; c.placeholder = 'Your email'; c.autocomplete = 'email'; }
-  else { c.type = 'tel'; c.placeholder = 'Your phone number'; c.autocomplete = 'tel'; } };
-async function sendLead() {
-  const c = $('lContact').value.trim();
-  const oops = (m) => { $('leadOut').innerHTML = `<div class="err" style="margin-top:10px">${m}</div>`; };
-  if (!replyBy && c.includes('@')) $('rby').querySelector('[data-v=email]').click();
-  if (!replyBy) { oops(c ? 'Would you like a text or a call? Tap Text or Call above.' : 'Tap Email, Text or Call above, then add your email or phone number.'); return; }
-  $('leadBtn').disabled = true;
-  try {
-    const r = await api({ action: 'lead', name: $('lName').value, replyBy, email: replyBy === 'email' ? c : '', phone: replyBy === 'email' ? '' : c,
-      message: $('lMsg').value, zip: $('askZip').value || $('zip').value, question: $('lMsg').value.trim() === lastQuestion ? '' : lastQuestion, website: $('lWeb').value });
-    if (r.ok) $('leadBox').innerHTML = `<div class="ok">${esc(r.message || 'Thanks! John will reply soon.')}</div>`;
-    else { $('leadOut').innerHTML = `<div class="err" style="margin-top:10px">${esc(r.message)}</div>`; $('leadBtn').disabled = false; }
-  } catch (e) { $('leadOut').innerHTML = '<div class="err" style="margin-top:10px">Something went wrong. Please call 512.921.7154.</div>'; $('leadBtn').disabled = false; }
-}
+(function () { const z = store('pfa_zip'); if (z) { $('zip').value = z; loadForecast(z); } renderPlants(); })();
 
 // ---------- Freeze alerts: phone (push) and email ----------
 const VAPID_PUBLIC = 'BFFc_-n7bqhv3kkLNiDqmgsS-dVRZnX5vGRUI91hbrD2rkMs1Eu3fTZHwGh2C8TJ9ABDZwDgBf_iZxAxCYXT-cc';
@@ -543,8 +491,8 @@ if (store('pfa_push')) { showPushOn(store('pfa_push')); }
   if (phone && 'PushManager' in window && 'Notification' in window && (!ios || standalone)) $('phoneBox').hidden = false;
 })();
 
-$('zip').addEventListener('input', () => { const z = $('zip').value.trim(); if ($('eZip') && /^\d{5}$/.test(z)) $('eZip').value = z; });
-(function () { const z = store('pfa_zip'); if (z) $('eZip').value = z; })();
+syncAlertZip(store('pfa_zip'));
+if ($('eZipEdit')) $('eZipEdit').addEventListener('click', () => { $('eZipNote').hidden = true; $('eZip').hidden = false; $('eZip').focus(); });
 // Email sign-up goes from this page straight to Kit. If Kit wants its "not a robot" check, open Kit's page for it.
 const KIT_PAGE = 'https://plant-freeze-alert.kit.com/alerts';
 $('eBtn').addEventListener('click', async () => {
