@@ -29,7 +29,7 @@
   header img { width: 44px; height: 44px; border-radius: 11px; }
   header h1 { font-size: 21px; margin: 0; letter-spacing: -0.2px; }
   header p { margin: 2px 0 0; color: var(--soft); font-size: 14px; }
-  .lead { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px; margin: 6px 0 8px; }
+  .lead-q { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px; margin: 6px 0 8px; }
   .sub { color: var(--soft); font-size: 16px; line-height: 1.45; margin: 0 0 20px; }
   .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
     border: 0; border-radius: 14px; padding: 17px 18px; font-size: 18px; font-weight: 650;
@@ -66,14 +66,71 @@
   .card.unsure { border-color: #ecd9bf; background: var(--warn-bg); }
   .card.unsure .note { color: var(--warn); }
   .err { padding: 16px; border-radius: var(--radius); background: var(--warn-bg); color: var(--warn); line-height: 1.45; }
-  .signup { margin-top: 28px; padding: 20px; border-radius: var(--radius); background: var(--green); color: #fff; }
+  .art { display: block; width: 100%; max-width: 380px; margin: 0 auto 6px; }
+  .hero { display: block; width: 100%; max-width: 380px; margin: 4px auto 0; }
+  .fbanner { margin: 4px 0 14px; padding: 16px 18px; border-radius: var(--radius); background: #1d4e89; color: #fff; }
+  .fbanner[hidden] { display: none; }
+  .fbanner b { display: block; font-size: 21px; line-height: 1.25; }
+  .fbanner span { display: block; margin-top: 5px; font-size: 16px; line-height: 1.45; color: #e3edf8; }
+  .signup { margin-top: 20px; padding: 20px; border-radius: var(--radius); background: var(--green); color: #fff; }
   .signup h3 { margin: 0 0 6px; font-size: 19px; }
   .signup p { margin: 0 0 14px; color: #d5e3da; font-size: 15px; line-height: 1.45; }
   .signup .btn { background: #fff; color: var(--green); }
+  .emailbox { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2); }
+  .eb-or { font-weight: 700; font-size: 16px; }
+  .eb-say { margin: 6px 0 4px !important; }
+  .emailbox .field { margin-top: 8px; }
+  .eb-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 14px; line-height: 1.4; color: #e3ece6; }
+  .eb-check input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: #fff; }
+  .signup #alertsBtn.on { background: #cfe3d4; color: var(--green); }
+  .signup .ok { background: rgba(255,255,255,.12); color: #fff; }
+  .signup .eb-btn { margin-top: 12px; background: transparent; color: #fff; border: 2px solid #fff; }
+  .eb-sig { margin: 10px 0 0 !important; font-style: italic; text-align: right; color: #c3d6ca !important; font-size: 14px !important; }
+  .signup .emaillink { display: block; text-align: center; margin-top: 12px; color: #fff; font-weight: 600; text-decoration: underline; }
+  .signup .nospam { margin: 8px 0 0; text-align: center; font-size: 13px; color: #c3d6ca; }
   .install { margin-top: 18px; font-size: 14px; color: var(--soft); line-height: 1.5; text-align: center; }
   footer { margin-top: 26px; text-align: center; font-size: 13px; color: var(--soft); line-height: 1.6; }
   footer a { color: var(--soft); }
   input[type=file] { display: none; }
+  .section { margin-top: 26px; }
+  .section h2.sec { font-size: 19px; margin: 0 0 4px; letter-spacing: -0.2px; }
+  .section p.secsub { margin: 0 0 12px; color: var(--soft); font-size: 15px; line-height: 1.45; }
+  .field { width: 100%; border: 1px solid #d9ddd6; border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: inherit; background: #fff; color: var(--ink); }
+  .field:focus { outline: 2px solid var(--frost-line); border-color: var(--green2); }
+  textarea.field { min-height: 96px; resize: vertical; }
+  .inline { display: flex; gap: 8px; }
+  .inline .field { flex: 1; }
+  .inline .btn { width: auto; padding: 13px 18px; font-size: 16px; }
+  .fc { margin-top: 12px; background: var(--card); border: 1px solid #e6e8e3; border-radius: var(--radius); padding: 16px; }
+  .fc .place { font-size: 14px; color: var(--soft); margin: 0 0 10px; }
+  .fc .headline { font-size: 18px; font-weight: 700; margin: 0 0 12px; }
+  .fc .headline.cold { color: #1d4e89; }
+  .nights { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .night { text-align: center; border-radius: 10px; padding: 8px 0; background: #f3f5f2; font-size: 13px; }
+  .night b { display: block; font-size: 17px; margin-top: 2px; }
+  .night.frz { background: #dbe9f7; color: #1d4e89; }
+  .night.hard { background: #1d4e89; color: #fff; }
+  .cover { margin: 12px 0 0; padding: 12px 14px; background: var(--frost); border-radius: 12px; font-size: 15px; line-height: 1.5; }
+  .linkbtn { background: none; border: 0; color: var(--green2); font-weight: 650; font-size: 15px; padding: 8px 0 0; cursor: pointer; text-decoration: underline; }
+  .plants { list-style: none; margin: 0; padding: 0; }
+  .plants li { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; background: #fff; border: 1px solid #e6e8e3; border-radius: 12px; margin-top: 8px; font-size: 16px; }
+  .plants li span { color: var(--soft); font-size: 14px; }
+  .plants li button { border: 0; background: none; color: var(--soft); font-size: 20px; padding: 0 4px; }
+  .answer { margin-top: 12px; background: var(--card); border: 1px solid #e6e8e3; border-radius: var(--radius); padding: 16px; font-size: 16px; line-height: 1.55; white-space: pre-wrap; }
+  .fine { font-size: 13px; color: var(--soft); margin: 8px 2px 0; }
+  .lead { margin-top: 12px; background: #f4f8f3; border: 1px solid #d8e6d5; border-radius: var(--radius); padding: 16px; }
+  .lead h3 { margin: 0 0 6px; font-size: 17px; }
+  .lead .field { margin-top: 8px; }
+  .rlabel { margin: 12px 2px 6px; font-size: 14px; font-weight: 600; }
+  .rby { display: flex; gap: 6px; }
+  .rby button { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #c9d8c5; background: #fff; font: inherit; font-weight: 600; color: var(--ink, #1f3a2c); }
+  .rby button.on { background: #1f3a2c; color: #fff; border-color: #1f3a2c; }
+  .visit { margin-top: 12px; border: 1px solid #e2e6e2; border-radius: var(--radius); padding: 16px; background: #fff; }
+  .visit h3 { margin: 0 0 6px; font-size: 17px; }
+  .vbtns { display: flex; gap: 8px; margin-top: 12px; }
+  .vbtn { flex: 1; text-align: center; padding: 12px; border-radius: 12px; background: #e8eff6; color: #1f3a2c; font-weight: 700; text-decoration: none; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .ok { padding: 14px 16px; border-radius: 12px; background: #e8f3e6; color: #24512f; margin-top: 10px; }
   .row.two { margin-top: 16px; }
   .row.two .btn { flex: 1; font-size: 15px; padding: 14px 10px; gap: 7px; }
   .row.two .btn svg { width: 19px; height: 19px; }
@@ -96,8 +153,40 @@
       <p>Know what to cover before a freeze</p>
     </div>
   </header>
+  <div id="freezeBanner" class="fbanner" role="status" hidden></div>
+  <img src="protest.svg" alt="Two gardeners marching with signs that say Save the plants!" class="hero">
 
-  <div class="lead">Does this plant need covering?</div>
+  <div class="section" style="margin-top:4px" id="fcSec">
+    <h2 class="sec">Freeze forecast</h2>
+    <p class="secsub">Enter your ZIP code to see the next 7 nights.</p>
+    <div class="inline">
+      <input class="field" id="zip" inputmode="numeric" maxlength="7" placeholder="ZIP code" autocomplete="postal-code">
+      <button class="btn btn-main" id="zipBtn">Check</button>
+    </div>
+    <div id="fc"></div>
+  </div>
+
+  <div class="signup" id="alertsSec">
+    <h3>Get an email before the next freeze</h3>
+    <p>Free. I'll tell you how cold it's getting and what to cover.</p>
+    <div id="emailForm">
+      <input class="field" id="eEmail" type="email" placeholder="Your email" autocomplete="email">
+      <input class="field" id="eZip" inputmode="numeric" maxlength="5" placeholder="ZIP code" autocomplete="postal-code" style="margin-top:8px">
+      <label class="eb-check"><input type="checkbox" id="eNews"> <span>Check here if you'd like my winter, spring, summer and fall landscape tip newsletters. I only send 4 per year. No spam. No junk.</span></label>
+      <input class="hp" id="eWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="eBtn" style="margin-top:14px">Email me freeze alerts</button>
+      <div id="eOut"></div>
+      <p class="eb-sig">John Garrett</p>
+    </div>
+    <div class="emailbox" id="phoneBox" hidden>
+      <p class="eb-say">Want it on this phone too?</p>
+      <button class="btn eb-btn" id="alertsBtn">Turn on phone alerts</button>
+      <div id="alertsOut"></div>
+    </div>
+  </div>
+
+  <img src="cover-q.svg" alt="A frost cover floating above a plant with a question mark" class="art" style="margin-top:24px">
+  <div class="lead-q" style="margin-top:4px">Does this plant need covering?</div>
   <p class="sub">Snap a photo. We'll tell you what it is and when to cover it.</p>
 
   <input id="cam" type="file" accept="image/*" capture="environment">
@@ -119,10 +208,37 @@
   <div id="status"></div>
   <div id="results"></div>
 
-  <div class="signup">
-    <h3>Get a heads-up before the next freeze</h3>
-    <p>Free email alert when a freeze is headed for your ZIP code, with which plants to cover.</p>
-    <a class="btn" href="https://plant-freeze-alert.kit.com/alerts" target="_blank" rel="noopener">Sign up free</a>
+  <div class="section" id="myPlantsSec" hidden>
+    <h2 class="sec">My plants</h2>
+    <p class="secsub">Plants you saved. The freeze forecast tells you which ones to cover.</p>
+    <ul class="plants" id="myPlants"></ul>
+  </div>
+
+  <div class="section" id="askSec">
+    <h2 class="sec">Plant questions?</h2>
+    <p class="secsub">Ask about your plants or lawn. You'll get an answer right away.</p>
+    <textarea class="field" id="askQ" maxlength="1500" placeholder="Example: My lantana looks dead after the freeze. Should I cut it back now?"></textarea>
+    <div class="inline" style="margin-top:8px">
+      <input class="field" id="askZip" inputmode="numeric" maxlength="7" placeholder="ZIP code (optional)">
+      <button class="btn btn-main" id="askBtn">Ask</button>
+    </div>
+    <div id="askOut"></div>
+  </div>
+
+  <div class="section" id="johnSec">
+    <div class="lead" id="leadBox"><img src="john.svg" alt="John saying: Let's dig into it." class="art"><h3>Want John's personal answer?</h3>
+      <p class="secsub" style="margin:0">John Garrett has designed landscapes for 25 years. He'll reply to your question himself.</p>
+      <input class="field" id="lName" placeholder="Your name" autocomplete="name">
+      <div class="rlabel">How should John reply?</div>
+      <div class="rby" id="rby"><button type="button" data-v="email" class="on">Email</button><button type="button" data-v="text">Text</button><button type="button" data-v="call">Call</button></div>
+      <input class="field" id="lContact" type="email" placeholder="Your email" autocomplete="email">
+      <textarea class="field" id="lMsg" placeholder="Your question for John" style="min-height:70px"></textarea>
+      <input class="hp" id="lWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-main" id="leadBtn" style="margin-top:10px">Send to John</button>
+      <div id="leadOut"></div></div>
+    <div class="visit"><img src="crew.svg" alt="A landscape crew planting a beautiful garden" class="art" style="border-radius:10px;margin-bottom:10px"><h3>Want help with your yard?</h3>
+      <p class="secsub" style="margin:0">John designs landscapes anywhere in the country, and in the Austin area he can come look in person. Reach him directly.</p>
+      <div class="vbtns"><a class="vbtn" href="tel:+15129217154">Call</a><a class="vbtn" href="sms:+15129217154">Text</a><a class="vbtn" href="mailto:johngarrett_tx@icloud.com?subject=Landscape%20consultation">Email</a></div></div>
   </div>
 
   <div class="row two">
@@ -232,9 +348,11 @@ $('goBtn').addEventListener('click', async () => {
       const unsure = p.sure === 'low';
       const care = (p.care || []).length
         ? `<div class="care"><div class="label">Freeze care</div>${p.care.map((c) => `<p>${esc(c)}</p>`).join('')}</div>` : '';
+      const canSave = !unsure && p.coverAt !== undefined;
+      const save = canSave ? `<button class="linkbtn" data-save="${esc(p.title)}" data-cover="${p.coverAt == null ? '' : p.coverAt}">+ Save to My plants</button>` : '';
       return `<div class="card${unsure ? ' unsure' : ''}">
         <h2>${esc(p.title)}</h2>${p.subtitle ? `<p class="bot">${esc(p.subtitle)}</p>` : ''}
-        ${care}${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}</div>`;
+        ${care}${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}${save}</div>`;
     }).join('');
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e) {
@@ -243,6 +361,191 @@ $('goBtn').addEventListener('click', async () => {
     $('goBtn').disabled = false;
   }
 });
+
+// ---------- Saved ZIP and My plants (kept on this phone only) ----------
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+let myPlants = store('pfa_plants') || [];
+let lastForecast = null;
+
+function renderPlants() {
+  $('myPlantsSec').hidden = !myPlants.length;
+  $('myPlants').innerHTML = myPlants.map((p, i) => {
+    const note = p.coverAt == null ? 'no cover needed once established' : (p.coverAt >= 33 ? 'cover for any frost' : `cover at ${p.coverAt}F`);
+    return `<li><div>${esc(p.title)}<br><span>${esc(note)}</span></div><button aria-label="Remove ${esc(p.title)}" data-rm="${i}">×</button></li>`;
+  }).join('');
+  if (lastForecast) renderForecast(lastForecast);
+}
+$('myPlants').addEventListener('click', (e) => {
+  const i = e.target.getAttribute('data-rm');
+  if (i !== null) { myPlants.splice(Number(i), 1); store('pfa_plants', myPlants); renderPlants(); refreshPush(); }
+});
+function savePlant(title, coverAt) {
+  if (!myPlants.some((p) => p.title.toLowerCase() === title.toLowerCase())) {
+    myPlants.push({ title, coverAt: coverAt === undefined ? null : coverAt });
+    store('pfa_plants', myPlants); renderPlants(); refreshPush();
+  }
+}
+$('results').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-save]');
+  if (!b) return;
+  const raw = b.getAttribute('data-cover');
+  savePlant(b.getAttribute('data-save'), raw === '' ? null : Number(raw));
+  b.textContent = 'Saved to My plants'; b.disabled = true;
+});
+
+// ---------- Freeze forecast ----------
+async function api(body) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  return r.json();
+}
+function dayName(d, i) {
+  if (i === 0) return 'Tonight';
+  return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' });
+}
+function nightName(d, i) {
+  if (i === 0) return 'tonight';
+  if (i === 1) return 'tomorrow night';
+  return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' }) + ' night';
+}
+// Freeze warning at the top of the app for the saved ZIP
+function renderBanner(f) {
+  const days = f.days || [], el = $('freezeBanner');
+  const first = days.findIndex((d) => d.low <= 32);
+  if (first < 0) { el.hidden = true; el.innerHTML = ''; return; }
+  const d = days[first];
+  const need = myPlants.filter((p) => p.coverAt != null && d.low <= p.coverAt).map((p) => esc(p.title));
+  const more = days.filter((x, i) => i > first && x.low <= 32).length;
+  el.innerHTML = `<b>Freeze ${nightName(d.date, first)}: ${d.low}°F</b><span>${esc(f.place)}. ${need.length ? 'Cover before dark: ' + need.join(', ') + '.' : 'Cover tender plants before dark and bring pots inside.'}${more ? ` ${more} more freezing night${more > 1 ? 's' : ''} this week.` : ''}</span>`;
+  el.hidden = false;
+}
+function renderForecast(f) {
+  renderBanner(f);
+  const days = f.days || [];
+  const freezes = days.filter((d) => d.low <= 32);
+  const first = days.findIndex((d) => d.low <= 32);
+  const coldest = days.reduce((m, d) => (d.low < m.low ? d : m), days[0] || { low: 99 });
+  let head = freezes.length
+    ? `Freeze ${nightName(days[first].date, first)}: low of ${days[first].low}F`
+    : `No freeze in the next 7 nights. Coldest: ${coldest.low}F.`;
+  let cover = '';
+  if (myPlants.length) {
+    const need = myPlants.filter((p) => p.coverAt != null && days.some((d) => d.low <= p.coverAt));
+    cover = need.length
+      ? `<div class="cover"><b>Cover this week:</b> ${need.map((p) => esc(p.title)).join(', ')}</div>`
+      : `<div class="cover">None of your saved plants need covering this week.</div>`;
+  }
+  $('fc').innerHTML = `<div class="fc"><p class="place">${esc(f.place)}</p>
+    <p class="headline${freezes.length ? ' cold' : ''}">${esc(head)}</p>
+    <div class="nights">${days.map((d, i) => `<div class="night${d.low <= 28 ? ' hard' : d.low <= 32 ? ' frz' : ''}">${dayName(d.date, i)}<b>${d.low}°</b></div>`).join('')}</div>
+    ${cover}${f.backup ? '<p class="fine">The National Weather Service is not answering, so this is a backup forecast. It can read a few degrees too warm. Please check again in a few minutes.</p>' : ''}</div>`;
+}
+async function loadForecast(zip) {
+  $('fc').innerHTML = '<div class="working" style="margin-top:12px"><div class="spin"></div>Checking the forecast…</div>';
+  try {
+    const f = await api({ action: 'forecast', zip });
+    if (!f.ok) { $('fc').innerHTML = `<div class="err" style="margin-top:12px">${esc(f.message)}</div>`; return; }
+    lastForecast = f; store('pfa_zip', zip); if (store('pfa_push') && store('pfa_push') !== zip) refreshPush(); $('askZip').value = $('askZip').value || zip;
+    renderForecast(f);
+  } catch (e) { $('fc').innerHTML = '<div class="err" style="margin-top:12px">The forecast is not available right now.</div>'; }
+}
+$('zipBtn').addEventListener('click', () => { const z = $('zip').value.trim(); if (z) loadForecast(z); });
+$('zip').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('zipBtn').click(); });
+(function () { const z = store('pfa_zip'); if (z) { $('zip').value = z; $('askZip').value = z; loadForecast(z); } renderPlants(); })();
+
+// ---------- Ask a landscaper ----------
+let lastQuestion = '';
+let replyBy = 'email';
+$('askBtn').addEventListener('click', async () => {
+  const q = $('askQ').value.trim();
+  if (q.length < 3) { $('askOut').innerHTML = '<div class="err" style="margin-top:12px">Please type your question.</div>'; return; }
+  const zip = $('askZip').value.trim();
+  $('askBtn').disabled = true;
+  $('askOut').innerHTML = '<div class="working" style="margin-top:12px"><div class="spin"></div>Thinking about your question…</div>';
+  try {
+    const a = await api({ action: 'ask', question: q, zip });
+    if (!a.ok) { $('askOut').innerHTML = `<div class="err" style="margin-top:12px">${esc(a.message)}</div>`; return; }
+    lastQuestion = q;
+    $('askOut').innerHTML = `<div class="answer">${esc(a.answer)}</div>
+      <p class="fine">Instant answer from our plant assistant.</p>`;
+    if (!$('lMsg').value.trim()) $('lMsg').value = q;
+  } catch (e) {
+    $('askOut').innerHTML = '<div class="err" style="margin-top:12px">We couldn\'t reach the plant assistant. Please try again.</div>';
+  } finally { $('askBtn').disabled = false; }
+});
+$('leadBtn').onclick = sendLead;
+$('rby').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return;
+  replyBy = b.dataset.v; [...$('rby').children].forEach((x) => x.classList.toggle('on', x === b));
+  const c = $('lContact'); c.value = '';
+  if (replyBy === 'email') { c.type = 'email'; c.placeholder = 'Your email'; c.autocomplete = 'email'; }
+  else { c.type = 'tel'; c.placeholder = 'Your phone number'; c.autocomplete = 'tel'; } };
+async function sendLead() {
+  $('leadBtn').disabled = true;
+  try {
+    const c = $('lContact').value;
+    const r = await api({ action: 'lead', name: $('lName').value, replyBy, email: replyBy === 'email' ? c : '', phone: replyBy === 'email' ? '' : c,
+      message: $('lMsg').value, zip: $('askZip').value || $('zip').value, question: $('lMsg').value.trim() === lastQuestion ? '' : lastQuestion, website: $('lWeb').value });
+    if (r.ok) $('leadBox').innerHTML = `<div class="ok">${esc(r.message || 'Thanks! John will reply soon.')}</div>`;
+    else { $('leadOut').innerHTML = `<div class="err" style="margin-top:10px">${esc(r.message)}</div>`; $('leadBtn').disabled = false; }
+  } catch (e) { $('leadOut').innerHTML = '<div class="err" style="margin-top:10px">Something went wrong. Please call 512.921.7154.</div>'; $('leadBtn').disabled = false; }
+}
+
+// ---------- Freeze alerts: phone (push) and email ----------
+const VAPID_PUBLIC = 'BFFc_-n7bqhv3kkLNiDqmgsS-dVRZnX5vGRUI91hbrD2rkMs1Eu3fTZHwGh2C8TJ9ABDZwDgBf_iZxAxCYXT-cc';
+function b64ToBytes(b) { const p = '='.repeat((4 - b.length % 4) % 4); const r = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...r].map((c) => c.charCodeAt(0))); }
+function alertMsg(html, bad) { $('alertsOut').innerHTML = `<div class="${bad ? 'err' : 'ok'}" style="margin-top:10px">${html}</div>`; }
+function zipNow() { return ($('zip').value || store('pfa_zip') || '').trim(); }
+async function pushSub(create) {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return null;
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub && create) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC) });
+  return sub;
+}
+async function syncPush(sub) {
+  return api({ action: 'push', subscription: sub.toJSON(), zip: zipNow(), plants: myPlants });
+}
+function showPushOn(zip) { $('alertsBtn').textContent = 'Phone alerts are on'; $('alertsBtn').classList.add('on'); store('pfa_push', zip); }
+$('alertsBtn').addEventListener('click', async () => {
+  const zip = zipNow();
+  if (!/^\d{5}$/.test(zip)) { alertMsg('Enter your ZIP code in the freeze forecast at the top first, then tap here again.', true); $('zip').focus(); return; }
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && !standalone) { alertMsg('On iPhone, phone alerts work from the Home Screen app. Tap <b>Add to Home Screen</b> below, open Freeze Alert from your Home Screen, then tap <b>Turn on phone alerts</b> there.', true); return; }
+  if (!('PushManager' in window) || !('Notification' in window)) { alertMsg("This phone or browser can't do phone alerts. Use the email option above instead.", true); return; }
+  $('alertsBtn').disabled = true;
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { alertMsg('Alerts are blocked for this app. You can allow them in your phone settings, or use email above.', true); return; }
+    const sub = await pushSub(true);
+    const r = await syncPush(sub);
+    if (r.ok) { showPushOn(zip); alertMsg(esc(r.message)); } else alertMsg(esc(r.message), true);
+  } catch (e) { alertMsg("Phone alerts couldn't be turned on. Please try again, or use email above.", true); }
+  finally { $('alertsBtn').disabled = false; }
+});
+// Keep the ZIP and plant list on file current for phone alerts
+async function refreshPush() { try { if (!store('pfa_push')) return; const sub = await pushSub(false); if (sub) { await syncPush(sub); showPushOn(zipNow()); } } catch (e) {} }
+if (store('pfa_push')) { showPushOn(store('pfa_push')); }
+// Offer phone alerts only where one tap turns them on (never in an iPhone browser tab)
+(function () {
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const phone = ios || /android/i.test(navigator.userAgent);
+  if (phone && 'PushManager' in window && 'Notification' in window && (!ios || standalone)) $('phoneBox').hidden = false;
+})();
+// The ZIP typed in the forecast fills in the email form
+$('zip').addEventListener('input', () => { const z = $('zip').value.trim(); if ($('eZip') && /^\d{5}$/.test(z)) $('eZip').value = z; });
+
+$('eBtn').addEventListener('click', async () => {
+  const email = $('eEmail').value.trim(), zip = $('eZip').value.trim();
+  $('eBtn').disabled = true;
+  try {
+    const r = await api({ action: 'signup', email, zip, newsletter: $('eNews').checked, plants: myPlants.map((p) => p.title), website: $('eWeb').value });
+    if (r.ok) $('emailForm').innerHTML = `<div class="ok" style="margin-top:10px">${esc(r.message)}</div>`;
+    else $('eOut').innerHTML = `<div class="err" style="margin-top:10px">${esc(r.message)}</div>`;
+  } catch (e) { $('eOut').innerHTML = '<div class="err" style="margin-top:10px">Something went wrong. Please try again.</div>'; }
+  finally { if ($('eBtn')) $('eBtn').disabled = false; }
+});
+(function () { const z = store('pfa_zip'); if (z) $('eZip').value = z; })();
 
 // Share button: the phone's share sheet, or copy the link
 const SHARE_URL = 'https://app.plantfreezealert.com/';
