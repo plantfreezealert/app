@@ -225,8 +225,8 @@
       <p class="secsub" style="margin:0">John Garrett has designed landscapes for 25 years. He'll reply to your question himself.</p>
       <input class="field" id="lName" placeholder="Your name" autocomplete="name">
       <div class="rlabel">How should John reply?</div>
-      <div class="rby" id="rby"><button type="button" data-v="email" class="on">Email</button><button type="button" data-v="text">Text</button><button type="button" data-v="call">Call</button></div>
-      <input class="field" id="lContact" type="email" placeholder="Your email" autocomplete="email">
+      <div class="rby" id="rby"><button type="button" data-v="email">Email</button><button type="button" data-v="text">Text</button><button type="button" data-v="call">Call</button></div>
+      <input class="field" id="lContact" type="text" placeholder="Your email or phone number" aria-label="Your email or phone number">
       <textarea class="field" id="lMsg" placeholder="Your question for John" style="min-height:70px"></textarea>
       <input class="hp" id="lWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-main" id="leadBtn" style="margin-top:10px">Send to John</button>
@@ -449,7 +449,7 @@ $('zip').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('zipBtn')
 
 // ---------- Ask a landscaper ----------
 let lastQuestion = '';
-let replyBy = 'email';
+let replyBy = '';
 $('askBtn').addEventListener('click', async () => {
   const q = $('askQ').value.trim();
   if (q.length < 3) { $('askOut').innerHTML = '<div class="err" style="margin-top:12px">Please type your question.</div>'; return; }
@@ -470,13 +470,16 @@ $('askBtn').addEventListener('click', async () => {
 $('leadBtn').onclick = sendLead;
 $('rby').onclick = (ev) => { const b = ev.target.closest('button'); if (!b) return;
   replyBy = b.dataset.v; [...$('rby').children].forEach((x) => x.classList.toggle('on', x === b));
-  const c = $('lContact'); c.value = '';
+  const c = $('lContact'); if (c.value.includes('@') !== (replyBy === 'email')) c.value = '';
   if (replyBy === 'email') { c.type = 'email'; c.placeholder = 'Your email'; c.autocomplete = 'email'; }
   else { c.type = 'tel'; c.placeholder = 'Your phone number'; c.autocomplete = 'tel'; } };
 async function sendLead() {
+  const c = $('lContact').value.trim();
+  const oops = (m) => { $('leadOut').innerHTML = `<div class="err" style="margin-top:10px">${m}</div>`; };
+  if (!replyBy && c.includes('@')) $('rby').querySelector('[data-v=email]').click();
+  if (!replyBy) { oops(c ? 'Should John text or call you? Tap Text or Call above.' : 'Tap Email, Text or Call above, then add your email or phone number.'); return; }
   $('leadBtn').disabled = true;
   try {
-    const c = $('lContact').value;
     const r = await api({ action: 'lead', name: $('lName').value, replyBy, email: replyBy === 'email' ? c : '', phone: replyBy === 'email' ? '' : c,
       message: $('lMsg').value, zip: $('askZip').value || $('zip').value, question: $('lMsg').value.trim() === lastQuestion ? '' : lastQuestion, website: $('lWeb').value });
     if (r.ok) $('leadBox').innerHTML = `<div class="ok">${esc(r.message || 'Thanks! John will reply soon.')}</div>`;
