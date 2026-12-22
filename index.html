@@ -62,6 +62,11 @@
   .care .label { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--green2); margin-bottom: 6px; }
   .care p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
   .care p:first-of-type { margin-top: 0; font-weight: 650; }
+  .howto { margin-top: 12px; padding: 13px 16px; background: var(--frost); border-radius: 12px; }
+  .howto summary { font-weight: 650; font-size: 16px; cursor: pointer; color: var(--green); }
+  .howto ol, .care ol { margin: 10px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.45; }
+  .howto li, .care li { margin: 7px 0; }
+  .care .label.how { margin-top: 14px; }
   .note { margin: 12px 0 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
   .card.unsure { border-color: #ecd9bf; background: var(--warn-bg); }
   .card.unsure .note { color: var(--warn); }
@@ -168,15 +173,14 @@
 
   <div class="signup" id="alertsSec">
     <h3>Get an email before the next freeze</h3>
-    <p>Free. I'll tell you how cold it's getting and what to cover.</p>
+    <p>Free alerts and cover guidance.</p>
     <div id="emailForm">
       <input class="field" id="eEmail" type="email" placeholder="Your email" autocomplete="email">
       <input class="field" id="eZip" inputmode="numeric" maxlength="5" placeholder="ZIP code" autocomplete="postal-code" style="margin-top:8px">
-      <label class="eb-check"><input type="checkbox" id="eNews"> <span>Check here if you'd like my winter, spring, summer and fall landscape tip newsletters. I only send 4 per year. No spam. No junk.</span></label>
+      <label class="eb-check"><input type="checkbox" id="eNews"> <span>Check here if you would like the winter, spring, summer and fall landscape tip newsletter. Only 4 per year, sent quarterly. No spam. No junk.</span></label>
       <input class="hp" id="eWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" id="eBtn" style="margin-top:14px">Email me freeze alerts</button>
       <div id="eOut"></div>
-      <p class="eb-sig">John Garrett</p>
     </div>
     <div class="emailbox" id="phoneBox" hidden>
       <p class="eb-say">Want it on this phone too?</p>
@@ -187,7 +191,7 @@
 
   <img src="cover-q.svg" alt="A frost cover floating above a plant with a question mark" class="art" style="margin-top:24px">
   <div class="lead-q" style="margin-top:4px">Does this plant need covering?</div>
-  <p class="sub">Snap a photo. We'll tell you what it is and when to cover it.</p>
+  <p class="sub">Snap a photo. We'll tell you what it is and when and how to cover it.</p>
 
   <input id="cam" type="file" accept="image/*" capture="environment">
   <input id="lib" type="file" accept="image/*" multiple>
@@ -202,6 +206,8 @@
 
   <div id="thumbs"></div>
   <p class="hint" id="hint">Tip: show the whole plant, then add a close-up of a leaf. Up to 3 photos.</p>
+
+  <details class="howto" id="howto"><summary>How to cover a plant</summary><ol><li><b>Cover it to the ground.</b> Drape the cover over the whole plant, all the way down.</li><li><b>Keep the cold air out.</b> Hold the edges tight to the ground with rocks, bricks or boards so air cannot get in underneath.</li><li><b>In a pot?</b> Tuck the cover into the pot, or wrap it around the pot and tie it snug.</li><li><b>Secure it from the wind</b> so it does not blow off.</li><li><b>Uncover it in the morning</b> once it is above freezing.</li></ol></details>
 
   <button class="btn btn-main" id="goBtn" style="margin-top:14px; display:none">Check my plant</button>
 
@@ -229,15 +235,15 @@
     <div class="lead" id="leadBox"><img src="john.svg" alt="John saying: Let's dig into it." class="art"><h3>Want John's personal answer?</h3>
       <p class="secsub" style="margin:0">John Garrett has designed landscapes for 25 years. He'll reply to your question himself.</p>
       <input class="field" id="lName" placeholder="Your name" autocomplete="name">
-      <div class="rlabel">How should John reply?</div>
+      <div class="rlabel">How would you like your reply?</div>
       <div class="rby" id="rby"><button type="button" data-v="email">Email</button><button type="button" data-v="text">Text</button><button type="button" data-v="call">Call</button></div>
       <input class="field" id="lContact" type="text" placeholder="Your email or phone number" aria-label="Your email or phone number">
-      <textarea class="field" id="lMsg" placeholder="Your question for John" style="min-height:70px"></textarea>
+      <textarea class="field" id="lMsg" placeholder="Your question" style="min-height:70px"></textarea>
       <input class="hp" id="lWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-main" id="leadBtn" style="margin-top:10px">Send to John</button>
+      <button class="btn btn-main" id="leadBtn" style="margin-top:10px">Send my question</button>
       <div id="leadOut"></div></div>
     <div class="visit"><img src="crew.svg" alt="A landscape crew planting a beautiful garden" class="art" style="border-radius:10px;margin-bottom:10px"><h3>Want help with your landscape?</h3>
-      <p class="secsub" style="margin:0">John designs landscapes anywhere in the country, and in the Austin area he can come look in person. Reach him directly.</p>
+      <p class="secsub" style="margin:0">I design landscapes anywhere in the country, and in the Austin area I can come look in person. Reach me directly.</p>
       <div class="vbtns"><a class="vbtn" href="tel:+15129217154">Call</a><a class="vbtn" href="sms:+15129217154">Text</a><a class="vbtn" href="mailto:johngarrett_tx@icloud.com?subject=Landscape%20consultation">Email</a></div>
       <a class="btn btn-light" href="https://www.instagram.com/johngarrettdesign" target="_blank" rel="noopener" style="margin-top:10px;text-decoration:none"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg> See my work on Instagram</a></div>
   </div>
@@ -348,7 +354,7 @@ $('goBtn').addEventListener('click', async () => {
     $('results').innerHTML = data.plants.map((p) => {
       const unsure = p.sure === 'low';
       const care = (p.care || []).length
-        ? `<div class="care"><div class="label">Freeze care</div>${p.care.map((c) => `<p>${esc(c)}</p>`).join('')}</div>` : '';
+        ? `<div class="care"><div class="label">Freeze care</div>${p.care.map((c) => `<p>${esc(c)}</p>`).join('')}${p.coverAt >= 10 ? `<div class="label how">How to cover it</div>${$('howto').querySelector('ol').outerHTML}` : ''}</div>` : '';
       const canSave = !unsure && p.coverAt !== undefined;
       const save = canSave ? `<button class="linkbtn" data-save="${esc(p.title)}" data-cover="${p.coverAt == null ? '' : p.coverAt}">+ Save to My plants</button>` : '';
       return `<div class="card${unsure ? ' unsure' : ''}">
@@ -483,7 +489,7 @@ async function sendLead() {
   const c = $('lContact').value.trim();
   const oops = (m) => { $('leadOut').innerHTML = `<div class="err" style="margin-top:10px">${m}</div>`; };
   if (!replyBy && c.includes('@')) $('rby').querySelector('[data-v=email]').click();
-  if (!replyBy) { oops(c ? 'Should John text or call you? Tap Text or Call above.' : 'Tap Email, Text or Call above, then add your email or phone number.'); return; }
+  if (!replyBy) { oops(c ? 'Would you like a text or a call? Tap Text or Call above.' : 'Tap Email, Text or Call above, then add your email or phone number.'); return; }
   $('leadBtn').disabled = true;
   try {
     const r = await api({ action: 'lead', name: $('lName').value, replyBy, email: replyBy === 'email' ? c : '', phone: replyBy === 'email' ? '' : c,
@@ -571,7 +577,7 @@ $('eBtn').addEventListener('click', async () => {
 
 // Share button: the phone's share sheet, or copy the link
 const SHARE_URL = 'https://app.plantfreezealert.com/';
-const SHARE_TEXT = 'Free app: snap a photo of a plant and it tells you what it is and when to cover it before a freeze.';
+const SHARE_TEXT = 'Free app: snap a photo of a plant and it tells you what it is and when and how to cover it before a freeze.';
 $('shareBtn').addEventListener('click', async () => {
   const msg = $('shareMsg');
   if (navigator.share) {
